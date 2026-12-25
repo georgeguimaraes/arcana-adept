@@ -46,13 +46,11 @@ defmodule Adept.MixProject do
       # arcana but the dashboard wants it, so adept pulls it in
       # explicitly. CommonMark + GFM via comrak with ammonia
       # sanitization for LLM output.
-      {:mdex, "~> 0.12"},
+      {:mdex, ">= 0.12.0 and < 0.15.0"},
+      {:mdex_native, "~> 0.3.4"},
       {:req_llm, "~> 1.6"},
       {:exla, "~> 1.0"},
-      # Held at 0.1.x because exla 1.0.0 accepts `~> 0.1` but its NIF does
-      # not compile against fine 0.2. Remove once an exla release needs 0.2.
-      {:fine, "~> 0.1.6"},
-      {:emlx, github: "elixir-nx/emlx", sparse: "emlx", override: true},
+      {:emlx, github: "elixir-nx/emlx", tag: "v0.6.0", sparse: "emlx", override: true},
       {:nx, "~> 1.0"},
       {:bumblebee, "~> 0.8"},
       {:phoenix, "~> 1.8.1"},
